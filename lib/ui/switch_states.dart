@@ -29,7 +29,10 @@ class _SwitchStatesState extends State<SwitchStates> {
               children: [
                 const Text("Notification"),
                 BlocBuilder<SwitchBloc, SwitchState>(
+                  buildWhen: (previous, current) =>
+                      previous.isSwitched != current.isSwitched,
                   builder: (context, state) {
+                    print("Switch Rebuilt");
                     return Switch(
                       value: state.isSwitched,
                       onChanged: (newValue) {
@@ -43,14 +46,29 @@ class _SwitchStatesState extends State<SwitchStates> {
               ],
             ),
             const SizedBox(height: 30),
-            Container(
-              height: 300,
-              color: Colors.red.withOpacity(.2),
+            BlocBuilder<SwitchBloc, SwitchState>(
+              buildWhen: (previous, current) =>
+                  previous.slider != current.slider,
+              builder: (context, state) {
+                print("Container Rebuilt");
+                return Container(
+                  height: 300,
+                  color: Colors.red.withOpacity(state.slider),
+                );
+              },
             ),
             const SizedBox(height: 50),
-            Slider(
-              value: .4,
-              onChanged: (value) {},
+            BlocBuilder<SwitchBloc, SwitchState>(
+              buildWhen: (previous, current) =>
+                  previous.slider != current.slider,
+              builder: (context, state) {
+                return Slider(
+                  value: state.slider,
+                  onChanged: (value) {
+                    context.read<SwitchBloc>().add(SliderEvent(slider: value));
+                  },
+                );
+              },
             )
           ],
         ),
