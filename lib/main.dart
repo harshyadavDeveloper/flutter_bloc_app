@@ -1,5 +1,7 @@
 import 'package:bloc_app_flutter/bloc/counter/counter_bloc.dart';
+import 'package:bloc_app_flutter/bloc/switch_bloc/switch_bloc.dart';
 import 'package:bloc_app_flutter/ui/counter_screen.dart';
+import 'package:bloc_app_flutter/ui/switch_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,13 +17,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => CounterBloc(),
-      child: MaterialApp(
-        title: 'Second App Demo',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          useMaterial3: true,
+      child: BlocProvider(
+        create: (_) => SwitchBloc(),
+        child: MaterialApp(
+          title: 'Second App Demo',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            useMaterial3: true,
+          ),
+          home: const SwitchStates(),
         ),
-        home: const CounterScreen(),
       ),
     );
   }
