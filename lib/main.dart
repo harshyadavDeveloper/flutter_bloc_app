@@ -1,7 +1,9 @@
 import 'package:bloc_app_flutter/bloc/counter/counter_bloc.dart';
 import 'package:bloc_app_flutter/bloc/image_picker_bloc/bloc/image_picker_bloc.dart';
 import 'package:bloc_app_flutter/bloc/switch_bloc/switch_bloc.dart';
+import 'package:bloc_app_flutter/bloc/todo_bloc/todo_bloc.dart';
 import 'package:bloc_app_flutter/ui/image_picker_screen.dart';
+import 'package:bloc_app_flutter/ui/todo_list_screen.dart';
 import 'package:bloc_app_flutter/utils/image_picker.dart';
 // import 'package:bloc_app_flutter/ui/switch_states.dart';
 import 'package:flutter/material.dart';
@@ -23,14 +25,16 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => SwitchBloc()),
         BlocProvider(
             create: (context) => ImagePickerBloc(ImagePickerService())),
+        BlocProvider(create: (context) => TodoBloc()),
       ],
       child: MaterialApp(
         title: 'Second App Demo',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          brightness: Brightness.dark,
+          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        home: const ImagePickerScreen(),
+        home: const TodoListScreen(),
       ),
     );
   }
